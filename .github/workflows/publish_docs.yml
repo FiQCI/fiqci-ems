@@ -32,6 +32,9 @@ jobs:
             notebook-exec-
 
       - name: Build docs
+        env:
+            MATOMO_URL: mwa-acf.2.rahtiapp.fi
+            MATOMO_TAG_MANAGER_CONTAINER: jyLY2YKH
         run: |
           uv run sphinx-build docs/ docs/_build
           touch docs/_build/.nojekyll

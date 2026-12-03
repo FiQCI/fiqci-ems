@@ -74,3 +74,26 @@ html_favicon = "_static/images/FiQCI-logo-nobg.png"
 html_title = "FiQCI EMS"
 html_baseurl = "https://fiqci.fi/fiqci-ems/docs/"
 html_static_path = ["_static"]
+
+
+def _add_matomo(app):
+	"""Load the FiQCI Matomo Tag Manager container when its env vars are set."""
+	url = os.environ.get("MATOMO_URL")
+	container = os.environ.get("MATOMO_TAG_MANAGER_CONTAINER")
+	if not (url and container):
+		return
+	app.add_js_file(
+		None,
+		body=(
+			"var _mtm = window._mtm = window._mtm || [];"
+			"_mtm.push({'mtm.startTime': new Date().getTime(), 'event': 'mtm.Start'});"
+			"var d = document, g = d.createElement('script'), "
+			"s = d.getElementsByTagName('script')[0];"
+			f"g.async = true; g.src = 'https://{url}/js/container_{container}.js';"
+			"s.parentNode.insertBefore(g, s);"
+		),
+	)
+
+
+def setup(app):
+	_add_matomo(app)
