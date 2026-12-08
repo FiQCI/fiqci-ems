@@ -420,6 +420,9 @@ bar is therefore always larger than the unmitigated one it came from.</p>
 </div>
 <p>A warning is raised when the projection had to clip anything, since the counts from those circuits are
 biased towards the physical boundary.</p>
+<p>A mitigated distribution has no individual shots, so <code class="docutils literal notranslate"><span class="pre">result.get_memory()</span></code> returns the mitigated
+counts expanded into shots in a random order. It agrees with <code class="docutils literal notranslate"><span class="pre">get_counts()</span></code>, which is what Qiskit’s
+<code class="docutils literal notranslate"><span class="pre">BackendSamplerV2</span></code> and other memory consumers need, but its order carries no meaning.</p>
 </section>
 <section id="advanced-direct-m3iqm-control">
 <h2>Advanced: Direct M3IQM Control<a class="headerlink" href="#advanced-direct-m3iqm-control" title="Link to this heading">#</a></h2>

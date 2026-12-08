@@ -344,6 +344,11 @@
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.__init__"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.target"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.target</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.max_circuits"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.max_circuits</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.options"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.options</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.provider"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.provider</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.set_options"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.set_options()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.backend"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.backend</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.mitigation_level"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.mitigation_level</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.raw_counts"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.raw_counts</span></code></a></li>
@@ -386,8 +391,10 @@ backend interface without additional code.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fiqci.ems.backend.core.FiQCIBackend">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FiQCIBackend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">backend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IQMBackendBase</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mitigation_level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calibration_shots</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calibration_file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fiqci.ems.backend.core.FiQCIBackend" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BackendV2</span></code></p>
 <p>FiQCI backend wrapper that applies error mitigation automatically.</p>
+<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">BackendV2</span></code> that stands in for the wrapped backend: the target, options
+and every other attribute come from it, so code written against <code class="docutils literal notranslate"><span class="pre">backend.run</span></code> works unchanged.</p>
 <dl class="simple">
 <dt>Mitigation levels:</dt><dd><ul class="simple">
 <li><p>0: No error mitigation (raw results)</p></li>
@@ -397,6 +404,10 @@ backend interface without additional code.</p>
 </ul>
 </dd>
 </dl>
+<p>Results are stored the way Qiskit backends store them (hex keys and a header describing the
+classical registers), and <code class="docutils literal notranslate"><span class="pre">memory</span></code> always agrees with the counts. When the counts are
+mitigated, or the backend returned no memory, the memory is the counts expanded into shots in a
+random order rather than the measured shot sequence.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -424,6 +435,36 @@ backend interface without additional code.</p>
 <dd class="field-even"><p><strong>ValueError</strong> – If mitigation_level is not in range 0-3.</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fiqci.ems.backend.core.FiQCIBackend.target">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">target</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Target</span></span><a class="headerlink" href="#fiqci.ems.backend.core.FiQCIBackend.target" title="Link to this definition">#</a></dt>
+<dd><p>The wrapped backend’s target, from which <code class="docutils literal notranslate"><span class="pre">num_qubits</span></code>, <code class="docutils literal notranslate"><span class="pre">coupling_map</span></code> etc. follow.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fiqci.ems.backend.core.FiQCIBackend.max_circuits">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">max_circuits</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#fiqci.ems.backend.core.FiQCIBackend.max_circuits" title="Link to this definition">#</a></dt>
+<dd><p>The wrapped backend’s <code class="docutils literal notranslate"><span class="pre">max_circuits</span></code>. <code class="docutils literal notranslate"><span class="pre">run()</span></code> batches by <code class="docutils literal notranslate"><span class="pre">max_batch_size</span></code> itself.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fiqci.ems.backend.core.FiQCIBackend.options">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">options</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#fiqci.ems.backend.core.FiQCIBackend.options" title="Link to this definition">#</a></dt>
+<dd><p>The wrapped backend’s options, so <code class="docutils literal notranslate"><span class="pre">backend.options.shots</span></code> and <code class="docutils literal notranslate"><span class="pre">set_options</span></code> act on it.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fiqci.ems.backend.core.FiQCIBackend.provider">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">provider</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></span><a class="headerlink" href="#fiqci.ems.backend.core.FiQCIBackend.provider" title="Link to this definition">#</a></dt>
+<dd><p>The wrapped backend’s provider.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fiqci.ems.backend.core.FiQCIBackend.set_options">
+<span class="sig-name descname"><span class="pre">set_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#fiqci.ems.backend.core.FiQCIBackend.set_options" title="Link to this definition">#</a></dt>
+<dd><p>Set options on the wrapped backend.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -543,7 +584,7 @@ See build_dd_options for details on each field.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="fiqci.ems.backend.core.FiQCIBackend.run">
-<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">circuits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QuantumCircuit</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">QuantumCircuit</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shots</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2048</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_batch_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="fiqci.ems.backend.jobs.html#fiqci.ems.backend.jobs.MitigatedJob" title="fiqci.ems.backend.jobs.MitigatedJob"><span class="pre">MitigatedJob</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="fiqci.ems.backend.jobs.html#fiqci.ems.backend.jobs.BatchedJob" title="fiqci.ems.backend.jobs.BatchedJob"><span class="pre">BatchedJob</span></a></span></span><a class="headerlink" href="#fiqci.ems.backend.core.FiQCIBackend.run" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">circuits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QuantumCircuit</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">QuantumCircuit</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shots</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_batch_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="fiqci.ems.backend.jobs.html#fiqci.ems.backend.jobs.MitigatedJob" title="fiqci.ems.backend.jobs.MitigatedJob"><span class="pre">MitigatedJob</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="fiqci.ems.backend.jobs.html#fiqci.ems.backend.jobs.BatchedJob" title="fiqci.ems.backend.jobs.BatchedJob"><span class="pre">BatchedJob</span></a></span></span><a class="headerlink" href="#fiqci.ems.backend.core.FiQCIBackend.run" title="Link to this definition">#</a></dt>
 <dd><p>Submit quantum circuits and return a lazy job handle immediately.</p>
 <p>Circuits are submitted to the backend (in batches), and a handle is returned right away
 without waiting for results: the per-batch <code class="docutils literal notranslate"><span class="pre">job_id()``s</span> <span class="pre">and</span> <span class="pre">``status()</span></code> are available
@@ -553,12 +594,17 @@ immediately, and any configured error mitigation is deferred until the handle’
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>circuits</strong> – Single quantum circuit or list of circuits to execute.</p></li>
-<li><p><strong>shots</strong> – Number of shots. Default is 2048, matching FiQCISampler and FiQCIEstimator.</p></li>
+<li><p><strong>shots</strong> – Number of shots. Defaults to what <code class="docutils literal notranslate"><span class="pre">backend.run</span></code> would use: the wrapped backend’s
+<code class="docutils literal notranslate"><span class="pre">options.shots</span></code> if it declares one, otherwise its own <code class="docutils literal notranslate"><span class="pre">run()</span></code> default (real IQM
+backends declare no options and default to 1024).</p></li>
 <li><p><strong>max_batch_size</strong> – Maximum number of circuits per backend job. The (post-twirl) circuit list is
 flattened and split into batches of this size; the resulting jobs are wrapped so that the
 returned handle’s <code class="docutils literal notranslate"><span class="pre">result()</span></code> exposes a single combined Result indexed in submission order
 (default: 100).</p></li>
-<li><p><strong>**kwargs</strong> – Additional keyword arguments passed to backend.run().</p></li>
+<li><p><strong>**kwargs</strong> – Additional keyword arguments passed to backend.run(). <code class="docutils literal notranslate"><span class="pre">memory</span></code> and
+<code class="docutils literal notranslate"><span class="pre">seed_simulator</span></code> are only forwarded to backends whose options have them, since Qiskit’s
+primitives pass them to every backend. Results carry memory either way when <code class="docutils literal notranslate"><span class="pre">memory</span></code> is
+set.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -624,6 +670,11 @@ both cases mitigation/combination is computed lazily on the first <code class="d
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.__init__"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.__init__()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.target"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.target</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.max_circuits"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.max_circuits</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.options"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.options</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.provider"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.provider</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.set_options"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.set_options()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.backend"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.backend</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.mitigation_level"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.mitigation_level</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.core.FiQCIBackend.raw_counts"><code class="docutils literal notranslate"><span class="pre">FiQCIBackend.raw_counts</span></code></a></li>

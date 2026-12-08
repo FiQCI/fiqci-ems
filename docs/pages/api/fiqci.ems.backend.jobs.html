@@ -367,6 +367,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.status"><code class="docutils literal notranslate"><span class="pre">BatchedJob.status()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.done"><code class="docutils literal notranslate"><span class="pre">BatchedJob.done()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.all_succeeded"><code class="docutils literal notranslate"><span class="pre">BatchedJob.all_succeeded()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.cancel"><code class="docutils literal notranslate"><span class="pre">BatchedJob.cancel()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.partial_results"><code class="docutils literal notranslate"><span class="pre">BatchedJob.partial_results()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.result"><code class="docutils literal notranslate"><span class="pre">BatchedJob.result()</span></code></a></li>
 </ul>
@@ -620,6 +621,12 @@ attached.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fiqci.ems.backend.jobs.BatchedJob.cancel">
+<span class="sig-name descname"><span class="pre">cancel</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#fiqci.ems.backend.jobs.BatchedJob.cancel" title="Link to this definition">#</a></dt>
+<dd><p>Cancel every submitted batch that has not reached a terminal state yet.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fiqci.ems.backend.jobs.BatchedJob.partial_results">
 <span class="sig-name descname"><span class="pre">partial_results</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fiqci.ems.backend.jobs.PartialBatch" title="fiqci.ems.backend.jobs.PartialBatch"><span class="pre">PartialBatch</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fiqci.ems.backend.jobs.BatchedJob.partial_results" title="Link to this definition">#</a></dt>
 <dd><p>Per-batch snapshot, exposing results for batches that have already completed.</p>
@@ -748,6 +755,7 @@ mitigation was configured for the run.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.status"><code class="docutils literal notranslate"><span class="pre">BatchedJob.status()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.done"><code class="docutils literal notranslate"><span class="pre">BatchedJob.done()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.all_succeeded"><code class="docutils literal notranslate"><span class="pre">BatchedJob.all_succeeded()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.cancel"><code class="docutils literal notranslate"><span class="pre">BatchedJob.cancel()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.partial_results"><code class="docutils literal notranslate"><span class="pre">BatchedJob.partial_results()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fiqci.ems.backend.jobs.BatchedJob.result"><code class="docutils literal notranslate"><span class="pre">BatchedJob.result()</span></code></a></li>
 </ul>
