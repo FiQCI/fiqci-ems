@@ -44,6 +44,7 @@
     <script src="../_static/documentation_options.js?v=7f7c277e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>var _mtm = window._mtm = window._mtm || [];_mtm.push({'mtm.startTime': new Date().getTime(), 'event': 'mtm.Start'});var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];g.async = true; g.src = 'https://mwa-acf.2.rahtiapp.fi/js/container_jyLY2YKH.js';s.parentNode.insertBefore(g, s);</script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/zero_noise_extrapolation_example';</script>
@@ -409,7 +410,7 @@
  &#39;rem&#39;: {&#39;enabled&#39;: True,
   &#39;calibration_shots&#39;: 1000,
   &#39;calibration_file&#39;: None,
-  &#39;mitigator&#39;: &lt;fiqci.ems.mitigators.rem.M3IQM at 0x7a9b77e6c590&gt;},
+  &#39;mitigator&#39;: &lt;fiqci.ems.mitigators.rem.M3IQM at 0x7c64984877d0&gt;},
  &#39;dd&#39;: {&#39;enabled&#39;: True,
   &#39;gate_sequences&#39;: [(9, &#39;XYXYYXYX&#39;, &#39;asap&#39;),
    (5, &#39;YXYX&#39;, &#39;asap&#39;),
@@ -445,7 +446,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/88e03b954ce36ac01574af215f37ca9c2ef6f29b2c845757f0c01c7d93406ef0.png" src="../_images/88e03b954ce36ac01574af215f37ca9c2ef6f29b2c845757f0c01c7d93406ef0.png" />
+<img alt="../_images/f98f10a90db9842c7cc67ea6113b529eda61069aadf40f9d2f1ee495ef73bf6d.png" src="../_images/f98f10a90db9842c7cc67ea6113b529eda61069aadf40f9d2f1ee495ef73bf6d.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -465,15 +466,15 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/fiqci-ems/fiqci-ems/src/fiqci/ems/backend/core.py:809: UserWarning: M3 produced negative quasi-probabilities for 2 of 3 circuit(s); projecting onto the nearest physical distribution clipped them to zero. Mitigated counts from those circuits are biased towards the physical boundary, so expectation values computed from them can be pinned to +-1 with an understated shot error (FiQCIEstimator avoids this by using the unprojected quasi-probabilities from the result header). Raising calibration_shots reduces this.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/fiqci-ems/fiqci-ems/src/fiqci/ems/backend/core.py:809: UserWarning: M3 produced negative quasi-probabilities for 1 of 3 circuit(s); projecting onto the nearest physical distribution clipped them to zero. Mitigated counts from those circuits are biased towards the physical boundary, so expectation values computed from them can be pinned to +-1 with an understated shot error (FiQCIEstimator avoids this by using the unprojected quasi-probabilities from the result header). Raising calibration_shots reduces this.
   warnings.warn(
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[0.8760756409599784,
-  0.9225611297481071,
-  0.9381694053708898,
-  0.834063124432896,
-  0.8223161132887452]]
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[0.9202534100869478,
+  0.991440038236441,
+  1.0097841657289985,
+  0.9472702331325918,
+  0.7715820209975747]]
 </pre></div>
 </div>
 </div>
@@ -524,7 +525,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[0.76416015625, 0.833984375, 0.84033203125, 0.728515625, 0.76513671875]]
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[0.78125, 0.82958984375, 0.861328125, 0.71630859375, 0.74169921875]]
 </pre></div>
 </div>
 </div>
